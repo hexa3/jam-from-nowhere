@@ -1,0 +1,4 @@
+/* old colors */
+body { background: lightblue; font-family: Comic Sans MS; }
+h1 { color: red !important; font-size: 80px !important }
+.road { border: 20px solid gray; border-radius: 50%; width: 300px; height: 300px; }

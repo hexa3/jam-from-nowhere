@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Jam From Nowhere: phantom traffic jams u can play with</title>
+  <meta name="claude:search" content="An interactive explainer about phantom traffic jams. Readers tap cars on a looping one-lane road to make them brake, drag sliders for reaction time and following distance, and watch slowdowns ripple backward into jams. Cheerful hand-drawn style with colorful cars on a round road, a reflex mini-game and a sandbox. Also called a traffic wave simulation or explorable explanation.">
+  <meta name="description" content="A page about phantom traffic jams. Tap cars to make them brake, change the reaction time and following distance, and try to get rid of the jam.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <header class="hero">
+    <p class="kicker">an explorable explanation</p>
+    <h1>The Jam <span class="from">From</span> Nowhere</h1>
+    <p class="subtitle">so i made a page about phantom traffic jams. that is basically when the traffic stops even though there's no accident/crash or any roadwork ahead. here, you can cause a few of them yourself :)</p>
+
+        <div class="hero-road" aria-hidden="true">
+      <div class="hero-car" style="--i:0"></div>
+  <div class="hero-car" style="--i:1"></div>
+      <div class="hero-car" style="--i:2"></div>
+      <div class="hero-car" style="--i:3"></div>
+      <div class="hero-car" style="--i:4"></div>
+      <div class="hero-car" style="--i:5"></div>
+      <div class="hero-car" style="--i:6"></div>
+    </div>
+
+<p class="meta" style="font-size: 0.9rem; color: #5d6479; font-weight: 700;">takes around 5 minutes</p>
+    <a class="scroll-cue" href="#mystery">Start ↓</a>
+  </header>
+
+  <!-- <p>test test</p> -->
+  <!-- <button onclick="alert(1)">click</button> -->
+  <main>
+
+    <section class="chapter" id="mystery">
+      <div class="chapter-head"><span class="chapter-num">1</span><h2>the mystery</h2></div>
+
+      <p>so, imagine yourself on the highway, and traffic slows down until every car stops. then you crawl along for like 10 minutes. then, when it clears up, you find yourself looking around and finding really nothing that'd cause the traffic. no accident, no roadwork, etc.</p>
+      <p>i wanted to see that happen from above so i made a one lane loop roundabout (idk if thats the correct label) with some cars on it. the loop is 420 mtrs (or abt 4.5 statues of liberties for my american audience). its just a whole circle so no exits or traffic lights and all the drivers can do, is cruise.</p>
+
+      <figure class="sim" id="sim-mystery">
+        <div class="road-slot"></div>
+        <div class="controls">
+          <div class="button-row">
+            <button class="btn ghost" data-action="reset">↺ Run it again</button>
+          </div>
+        </div>
+      </figure>
+
+      <p class="reveal-after" id="mystery-after">after a while the cars bunch up and some of them <strong>stop</strong>. the ones at the front get to leave, but the jam stays there, because new cars keep coming into the back of it.</p>
+
+      <aside class="callout real">
+        <span class="callout-tag">this really happened</span>
+        <p>so in 2008, some scientists in japan did this with real people. they put 22 cars on a circle track and told everyone to drive at 30 km/h (abt 19 mph). a few minutes later there was a jam, and nobody even did it on purpose. researchers call this a <strong>phantom jam</strong>.</p>
+      </aside>
+    </section>
+
+    <section class="chapter" id="tap">
+      <div class="chapter-head"><span class="chapter-num">2</span><h2>one tap of the brakes</h2></div>
+
+      <p>this is the same loop, but here all the cars start with the same space between them and the same speed. so nothing really happens until you do something.</p>
+      <p><strong>tap any car</strong> and the driver brakes for 1 second. then look at the cars <em>behind</em> it.</p>
+
+      <figure class="sim" id="sim-tap">
+        <div class="road-slot"></div>
+        <div class="wave-slot"></div>
+          <div class="controls">
+          <div class="button-row">
+            <button class="btn ghost" data-action="reset">↺ Reset</button>
+            <button class="btn toggle" data-action="fast" aria-pressed="false">⏩ Fast-forward</button>
+        </div>
+        </div>
+      </figure>
+
+      <p>so basically, what happens is:</p>
+      <ol class="steps">
+          <li>the driver behind sees the brake lights, but it takes them a moment to react.</li>
+        <li>by then theyre already too close, so they have to brake a bit <em>harder</em>.</li>
+        <li>then the driver behind them has the same problem and brakes even harder, and it keeps going like that.</li>
+      </ol>
+
+      <aside class="callout try">
+        <span class="callout-tag">look at the strip under the road</span>
+        <p>each row is one moment in time, and the newest one is at the bottom. each dot is a car. red is slow and green is fast. the dots go right because the cars are driving forwards, but the red part goes left. so basically, <strong>the jam goes backwards even though all the cars are going forwards</strong> (this is my favourite part).</p>
+      </aside>
+
+      <p>on real highways, the jams go backwards at around 15 to 20 km/h (10 to 12 mph). so the jam you get stuck in couldve started like a kilometre ahead of you, and whoever started it left minutes ago.</p>
+    </section>
+
+    <section class="chapter" id="reaction">
+      <div class="chapter-head"><span class="chapter-num">3</span><h2>reaction time</h2></div>
+
+      <p>so, each driver brakes harder than the one in front, and thats because of their <strong>reaction time</strong>.</p>
+      <p>that is basically the time between seeing the brake lights and your foot actually pressing the pedal. you're still going at full speed during that time, so you have to brake harder after.</p>
+  <p>you can test yours here:</p>
+
+    <div class="reflex" id="reflex">
+        <button class="reflex-pad" id="reflex-pad" type="button">
+          <span class="reflex-title" id="reflex-title">Reflex test</span>
+          <span class="reflex-sub" id="reflex-sub">tap here to start. when it turns red, tap again as fast as you can!</span>
+        </button>
+        <div class="reflex-result" id="reflex-result" hidden>
+          <p id="reflex-text"></p>
+          <button class="btn primary small" id="reflex-use" onclick="useMyTime()" type="button">Use my reaction time below ↓</button>
+        </div>
+      </div>
+
+      <p>now in this one, all the drivers have the reaction time that you pick.</p>
+
+      <figure class="sim" id="sim-reaction">
+        <div class="road-slot"></div>
+        <div class="controls">
+          <label class="slider">
+            <span class="slider-top"><span>Reaction time</span><output id="reaction-time-value">0.4 s</output></span>
+            <input type="range" id="reaction-time" min="0.2" max="2" step="0.1" value="0.4">
+            <span class="slider-words"><span>Quick</span><em id="reaction-time-word">Alert</em><span>Slow</span></span>
+          </label>
+          <div class="button-row">
+            <button class="btn primary" data-action="brake">Tap the brakes</button>
+            <button class="btn ghost" data-action="reset">↺ Reset</button>
+            <button class="btn toggle" data-action="fast" aria-pressed="false">⏩ Fast-forward</button>
+          </div>
+        </div>
+      </figure>
+
+      <aside class="callout try">
+        <span class="callout-tag">try this</span>
+        <ul class="checklist">
+          <li>keep the reaction time short (0.4 s) and tap the brakes. the slowdown should go away.</li>
+        <li>now slide it past 1 second and tap again. this time it gets bigger until the cars fully stop.</li>
+          <li>put it all the way up and dont tap anything. you get jams anyway.</li>
+        </ul>
+      </aside>
+
+      <p>your time in the reflex test is faster than your driving one btw, because in a car you also have to move your foot to the pedal. real drivers usually need around <strong>1 second</strong>. and if you're looking at your phone, its wayyy more.</p>
+    </section>
+
+    <section class="chapter" id="gap">
+      <div class="chapter-head"><span class="chapter-num">4</span><h2>following distance</h2></div>
+
+      <p>you cant really do much abt your reaction time, but you can pick how close you are to the car ahead.</p>
+      <p>with a big gap, you have time to slow down slowly. with a tiny gap, you have to brake hard every time the car ahead does.</p>
+      <p>i measure the gap in <strong>seconds</strong>, so basically how long it'd take you to get to where the car ahead is right now. driving teachers say to stay at least 2 to 3 seconds back.</p>
+
+      <figure class="sim" id="sim-gap">
+        <div class="road-slot"></div>
+        <div class="controls">
+          <label class="slider">
+            <span class="slider-top"><span>Following distance</span><output id="follow-gap-value">0.8 s</output></span>
+            <input type="range" id="follow-gap" min="0.6" max="3" step="0.1" value="0.8">
+            <span class="slider-words"><span>Close</span><em id="follow-gap-word">Tailgater</em><span>Far</span></span>
+          </label>
+          <p class="fixed-note" style="margin: 4px 0 0; font-size: 0.85rem; color: #5d6479; text-align: center;">everyones reaction time is 0.7 seconds here.</p>
+          <div class="button-row">
+            <button class="btn primary" data-action="brake">Tap the brakes</button>
+            <button class="btn ghost" data-action="reset">↺ Reset</button>
+            <button class="btn toggle" data-action="fast" aria-pressed="false">⏩ Fast-forward</button>
+          </div>
+            </div>
+      </figure>
+
+      <aside class="callout try">
+        <span class="callout-tag">try this</span>
+        <ul class="checklist">
+          <li>leave it at 0.8 s and tap the brakes. you get a jam that doesnt go away.</li>
+          <li>now drag the slider to 2.0 s and turn on fast-forward. the jam should go away.</li>
+        </ul>
+      </aside>
+
+      <p>you might think big gaps make everyone slower. they do, but only a little.</p>
+      <p>the average speed is in the middle of the loop, so you can compare them. tailgaters keep speeding up and stopping, but drivers with a 2 second gap just stay at the same speed. the tailgaters are only around <strong>1 or 2 mph</strong> faster on average, and they waste more gas and brakes for it.</p>
+      <p>you can do too much though. at 3 seconds everyone gets slower, because there isnt enough road for gaps that big.</p>
+    </section>
+
+    <section class="chapter" id="fix">
+      <div class="chapter-head"><span class="chapter-num">5</span><h2>how to fix it</h2></div>
+
+      <p>so, this loop already has a jam on it when it starts. try to get rid of it with the buttons below (you cant remove cars, thats cheating).</p>
+
+      <figure class="sim" id="sim-fix">
+        <div class="road-slot"></div>
+        <div class="controls">
+      <div class="smooth-row">
+            <span class="smooth-label"><span class="smooth-dot"></span>Smooth drivers: <strong id="smooth-count">0</strong></span>
+            <div class="button-row tight">
+              <button class="btn ghost small" data-action="smooth-minus" onclick="removePurple()" aria-label="Remove a smooth driver">−</button>
+              <button class="btn purple small" data-action="smooth-plus" onclick="addPurple()">+ Add a smooth driver</button>
+            </div>
+          </div>
+          <div class="button-row">
+            <button class="btn toggle" data-action="chill" onclick="bigGapClick()" aria-pressed="false">Everyone leaves a big gap</button>
+            <button class="btn toggle" data-action="fast" aria-pressed="false">⏩ Fast-forward</button>
+            <button class="btn ghost" data-action="reset">↺ Back to the jam</button>
+        </div>
+        </div>
+      </figure>
+
+      <h3>fix #1: smooth drivers</h3>
+      <p>a <span class="purple-text" style="color: #7b5cff; font-weight: 800;">smooth driver</span> (the purple car) drives at the <em>average</em> speed of the traffic, and doesnt copy everything the car in front does. when theres a jam ahead they slow down early, so the cars behind them dont have to brake hard.</p>
+        <p>one of them helps a bit. with two of them and fast-forward on, the jam goes away. and they dont even slow everyone down, which is really cool.</p>
+
+      <aside class="callout real">
+        <span class="callout-tag">this really happened too</span>
+        <p>so in arizona, some researchers put one self driving car (that was made to drive smoothly) in a circle with around 20 human drivers. that one car was enough to calm down the stop and go traffic, and less fuel got wasted too.</p>
+      </aside>
+
+      <h3>fix #2: everyone leaves a bigger gap</h3>
+  <p>press "Everyone leaves a big gap" and all the drivers switch to a 2 second gap. now they have enough space to slow down slowly, so the jam goes away after a bit.</p>
+
+      <h3>what you can actually do</h3>
+      <ul class="tips">
+        <li><strong>leave a gap</strong> of 2 to 3 seconds.</li>
+        <li><strong>look further ahead</strong> than the car in front, so you see the slowdowns early.</li>
+        <li><strong>let go of the gas</strong> early so you dont have to slam the brakes.</li>
+        <li><strong>dont keep switching lanes,</strong> because if you go into someones gap they have to brake.</li>
+      </ul>
+    </section>
+
+    <section class="chapter" id="sandbox">
+      <div class="chapter-head"><span class="chapter-num">6</span><h2>sandbox</h2></div>
+      <p>this one has all the controls. try making the worst jam you can, and then try fixing it. you can tap the cars here too.</p>
+
+      <figure class="sim sandbox" id="sim-sandbox">
+        <div class="road-slot"></div>
+        <div class="wave-slot"></div>
+        <div class="controls grid">
+          <label class="slider">
+            <span class="slider-top"><span>Number of cars</span><output id="sb-cars-value">22</output></span>
+            <input type="range" id="sb-cars" min="6" max="40" step="1" value="22">
+            <span class="slider-words"><span>Few</span><em id="sb-cars-word">Busy</em><span>Lots</span></span>
+          </label>
+          <label class="slider">
+            <span class="slider-top"><span>Reaction time</span><output id="sb-reaction-value">0.8 s</output></span>
+            <input type="range" id="sb-reaction" min="0.2" max="2" step="0.1" value="0.8">
+            <span class="slider-words"><span>Quick</span><em id="sb-reaction-word">Normal</em><span>Slow</span></span>
+          </label>
+          <label class="slider">
+            <span class="slider-top"><span>Following distance</span><output id="sb-gap-value">2.0 s</output></span>
+            <input type="range" id="sb-gap" min="0.6" max="3" step="0.1" value="2">
+            <span class="slider-words"><span>Close</span><em id="sb-gap-word">Comfy</em><span>Far</span></span>
+          </label>
+          <label class="slider">
+            <span class="slider-top"><span>Brake tap strength</span><output id="sb-brake-value">4</output></span>
+            <input type="range" id="sb-brake" min="1" max="8" step="0.5" value="4">
+            <span class="slider-words"><span>Gentle</span><em id="sb-brake-word">Firm</em><span>Slam</span></span>
+          </label>
+          <label class="slider">
+            <span class="slider-top"><span>Smooth drivers</span><output id="sb-smooth-value">0</output></span>
+            <input type="range" id="sb-smooth" min="0" max="6" step="1" value="0">
+            <span class="slider-words"><span>None</span><em id="sb-smooth-word">No helpers</em><span>Lots</span></span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="sb-wobble">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-text">Imperfect drivers<small>They slow down a tiny bit at random</small></span>
+          </label>
+        <div class="button-row full">
+            <button class="btn primary" data-action="brake">Tap the brakes</button>
+            <button class="btn toggle" data-action="fast" aria-pressed="false">⏩ Fast-forward</button>
+            <button class="btn ghost" data-action="reset">↺ Reset cars</button>
+          </div>
+        </div>
+      </figure>
+
+      <aside class="callout try">
+        <span class="callout-tag">challenges</span>
+        <ul class="checklist">
+          <li>turn on "imperfect drivers" and find settings that still dont make a jam.</li>
+          <li>put in 40 cars and see if the smooth drivers can still fix it.</li>
+          <li>try to get a jam with only 10 cars.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="chapter ending">
+      <h2>so thats where it came from</h2>
+    <p>so basically, someone tapped their brakes a bit, and the drivers behind were too close and reacted a bit late. each one had to brake harder than the one before, until someone stopped.</p>
+      <p>so next time you drive, please leave a 2 second gap. you might stop a jam and not even know it :)</p>
+      <p class="sources">this is based on the 2008 circle track experiment by Sugiyama and colleagues in japan, and the smooth driving robot car experiment by Stern and colleagues in arizona (published 2018). the drivers here use a simpler version of the Intelligent Driver Model, which is what traffic scientists use.</p>
+      <p class="sources">made for the <a href="https://explorables.hackclub.com">Hack Club Explorables Challenge</a>.</p>
+      <p class="sources">if you have any questions plz <a href="mailto:hello@sheheryar.xyz">email</a> me :)</p>
+      <p class="sources"><a href="https://sheheryar.xyz">home</a> · <a href="https://sheheryar.xyz/projects">all projects</a></p>
+    </section>
+
+  </main>
+
+  <!-- <script src="script2.js"></script> -->
+  <script src="script.js"></script>
+  <!-- dont move this it breaks -->
+</body>
+</html>
